@@ -31,10 +31,8 @@ jobs:
     steps:
       - name: Debug context
         run: |
-          echo "Triggered by ${{ github.event_name }} from ${{ github.workflow_ref }}"
-          echo "::group::Full event context"
-          echo "${{ toJson(github.event) }}"
-          echo "::endgroup::"
+          echo "Triggered by ${{ github.event_name }}"
+          echo "${{ toJson(github.event.client_payload) }}"
           
       - name: Checkout
         uses: actions/checkout@v7
