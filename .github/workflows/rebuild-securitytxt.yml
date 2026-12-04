@@ -24,6 +24,6 @@ jobs:
                 echo "No need to rebuild"
               else
                 echo "Rebuilding"
-                gh api repos/$repo/dispatches -f event_type=pages
+                gh api repos/$repo/dispatches -f event_type=pages -F 'client_payload[trigger]=rebuild-securitytxt'
               fi
             done

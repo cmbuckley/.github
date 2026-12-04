@@ -57,7 +57,7 @@ jobs:
 
               if [ "$build" = "true" ]; then
                 echo "Rebuilding"
-                gh api repos/$repo/dispatches -f event_type=pages
+                gh api repos/$repo/dispatches -f event_type=pages -F 'client_payload[trigger]=rebuild-all'
               else
                 echo "Ignoring"
               fi
